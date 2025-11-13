@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vida Plena - Avance Científico en Tratamiento VIH/SIDA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            line-height: 1.8;
+            color: #2c3e50;
+            background: #f8f9fa;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 120px 20px 80px;
+            text-align: center;
+        }
+
+        .logo-area {
+            margin-bottom: 40px;
+        }
+
+        .logo-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+        }
+
+        .header h1 {
+            font-size: 3.8em;
+            margin-bottom: 25px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .header .subtitle {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .header .tagline {
+            font-size: 1.1em;
+            opacity: 0.85;
+            max-width: 700px;
+            margin: 0 auto;
+            font-style: italic;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section {
+            background: white;
+            margin: 40px 0;
+            padding: 60px 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+            border-bottom: 3px solid #1e3c72;
+            padding-bottom: 30px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5em;
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        .section-header p {
+            font-size: 1.15em;
+            color: #546e7a;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+            margin-top: 50px;
+        }
+
+        .icon-card {
+            text-align: center;
+            padding: 35px 25px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+
+        .icon-card:hover {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            transform: translateY(-5px);
+            border-color: #1e3c72;
+        }
+
+        .icon-card .icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .icon-card h3 {
+            font-size: 1.4em;
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .icon-card p {
+            color: #546e7a;
+            line-height: 1.7;
+            font-size: 1.05em;
+        }
+
+        .medical-info {
+            background: linear-gradient(to right, #eceff1 0%, #cfd8dc 100%);
+            padding: 70px 20px;
+            margin: 60px 0;
+        }
+
+        .medical-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .medical-card {
+            background: white;
+            padding: 40px 35px;
+            border-radius: 8px;
+            border-left: 5px solid #1e3c72;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .medical-card .icon {
+            font-size: 3.5em;
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .medical-card h4 {
+            color: #1e3c72;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .medical-card p {
+            color: #37474f;
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+
+        .medical-card .highlight {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+
+        .price-section {
+            background: white;
+            padding: 60px 40px;
+            text-align: center;
+            border: 2px solid #1e3c72;
+            border-radius: 8px;
+            margin: 50px 0;
+        }
+
+        .price-section .icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .price-section h3 {
+            font-size: 2em;
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .price {
+            font-size: 4em;
+            color: #2a5298;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+
+        .price-detail {
+            font-size: 1.2em;
+            color: #546e7a;
+            margin-top: 10px;
+        }
+
+        .clinical-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin: 50px 0;
+        }
+
+        .clinical-card {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        .clinical-card .icon-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .clinical-card .icon-header .icon {
+            font-size: 3em;
+            margin-right: 20px;
+        }
+
+        .clinical-card .icon-header h4 {
+            font-size: 1.6em;
+            color: #1e3c72;
+            font-weight: 500;
+        }
+
+        .clinical-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .clinical-card li {
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+            color: #37474f;
+            font-size: 1.1em;
+            display: flex;
+            align-items: start;
+        }
+
+        .clinical-card li:before {
+            content: "✓";
+            color: #4caf50;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-right: 15px;
+        }
+
+        .sustainability-banner {
+            background: linear-gradient(135deg, #2e7d32 0%, #388e3c 100%);
+            color: white;
+            padding: 50px 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin: 50px 0;
+        }
+
+        .sustainability-banner .icon {
+            font-size: 6em;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+        }
+
+        .sustainability-banner .content h3 {
+            font-size: 2.2em;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        .sustainability-banner .content p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        .warning-section {
+            background: #fff8e1;
+            border: 2px solid #ffa000;
+            border-radius: 8px;
+            padding: 40px;
+            margin: 50px 0;
+        }
+
+        .warning-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .warning-header .icon {
+            font-size: 3.5em;
+            margin-right: 20px;
+        }
+
+        .warning-header h4 {
+            font-size: 1.8em;
+            color: #f57c00;
+            font-weight: 500;
+        }
+
+        .warning-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .warning-item {
+            background: white;
+            padding: 25px;
+            border-radius: 6px;
+            border-left: 4px solid #ffa000;
+        }
+
+        .warning-item .icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .warning-item h5 {
+            color: #e65100;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .warning-item p {
+            color: #5d4037;
+            line-height: 1.7;
+        }
+
+        .distribution-section {
+            background: linear-gradient(to right, #f5f5f5 0%, #e0e0e0 100%);
+            padding: 60px 40px;
+            border-radius: 8px;
+            margin: 50px 0;
+        }
+
+        .distribution-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .distribution-header .icon {
+            font-size: 4.5em;
+            margin-bottom: 20px;
+        }
+
+        .distribution-header h3 {
+            font-size: 2.3em;
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        .distribution-grid {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .distribution-item {
+            text-align: center;
+            flex: 0 1 250px;
+        }
+
+        .distribution-item .icon {
+            font-size: 4.5em;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .distribution-item h5 {
+            font-size: 1.4em;
+            color: #1e3c72;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .distribution-item p {
+            color: #546e7a;
+            font-size: 1.05em;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 80px 40px;
+            text-align: center;
+            border-radius: 8px;
+            margin: 60px 0;
+        }
+
+        .cta-section .icon {
+            font-size: 5em;
+            margin-bottom: 30px;
+        }
+
+        .cta-section h2 {
+            font-size: 2.8em;
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+
+        .cta-section p {
+            font-size: 1.3em;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #1e3c72;
+            padding: 18px 50px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        footer {
+            background: #263238;
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        footer .icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        footer p {
+            margin: 15px 0;
+            opacity: 0.9;
+        }
+
+        footer .disclaimer {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 25px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 6px;
+            font-size: 0.95em;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5em;
+            }
+            
+            .sustainability-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .distribution-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo-area">
+            <div class="logo-icon">🧬</div>
+        </div>
+        <h1>VIDA PLENA</h1>
+        <p class="subtitle">Avance Científico en el Tratamiento del VIH/SIDA</p>
+        <p class="tagline">Un enfoque definitivo basado en metodología científica probada</p>
+    </div>
+
+    <div class="container">
+        <div class="section">
+            <div class="section-header">
+                <h2>Innovación Científica con Base Tradicional</h2>
+                <p>Vida Plena representa un avance significativo en el tratamiento del VIH/SIDA, combinando metodología científica tradicional con innovación farmacéutica para ofrecer una solución integral y definitiva.</p>
+            </div>
+
+            <div class="icon-grid">
+                <div class="icon-card">
+                    <span class="icon">🔬</span>
+                    <h3>Mecanismo de Acción</h3>
+                    <p>Sistema inmunológico activo mediante virus debilitado, similar al principio de las vacunas tradicionales</p>
+                </div>
+
+                <div class="icon-card">
+                    <span class="icon">💊</span>
+                    <h3>Administración Oral</h3>
+                    <p>Formato de pastilla que garantiza máxima comodidad, privacidad y facilidad de uso diario</p>
+                </div>
+
+                <div class="icon-card">
+                    <span class="icon">🎯</span>
+                    <h3>Tratamiento Definitivo</h3>
+                    <p>Más allá de la terapia de mantenimiento: una solución integral y avanzada</p>
+                </div>
+
+                <div class="icon-card">
+                    <span class="icon">👨‍⚕️</span>
+                    <h3>Enfoque Médico</h3>
+                    <p>Diseño tradicional basado en protocolos científicos establecidos y metodología probada</p>
+                </div>
+
+                <div class="icon-card">
+                    <span class="icon">🏥</span>
+                    <h3>Control Médico</h3>
+                    <p>Requiere prescripción y seguimiento profesional para garantizar seguridad y eficacia</p>
+                </div>
+
+                <div class="icon-card">
+                    <span class="icon">📊</span>
+                    <h3>Calidad de Vida</h3>
+                    <p>Enfocado en restaurar el bienestar integral, físico y emocional del paciente</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="medical-info">
+        <div class="medical-grid">
+            <div class="medical-card">
+                <span class="icon">🧪</span>
+                <h4>Composición Científica</h4>
+                <p>Formulación basada en virus debilitado que prepara activamente al sistema inmunológico contra el VIH. El mecanismo de acción se fundamenta en el entrenamiento inmunológico, similar al principio de las vacunas tradicionales.</p>
+                <div class="highlight">Metodología científica probada y tradicional</div>
+            </div>
+
+            <div class="medical-card">
+                <span class="icon">⚕️</span>
+                <h4>Formato Farmacéutico</h4>
+                <p>Presentación en pastilla oral de administración sencilla. Elimina la necesidad de procedimientos invasivos, garantizando comodidad, privacidad y adherencia al tratamiento.</p>
+                <div class="highlight">Máxima conveniencia para el paciente</div>
+            </div>
+
+            <div class="medical-card">
+                <span class="icon">🎓</span>
+                <h4>Base Científica</h4>
+                <p>Diseño tradicional fundamentado en enfoque médico comprobado. Combina décadas de investigación científica con innovación farmacéutica contemporánea.</p>
+                <div class="highlight">Confianza respaldada por la ciencia</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="price-section">
+            <span class="icon">💳</span>
+            <h3>Inversión en Salud</h3>
+            <div class="price">$14,999</div>
+            <p class="price-detail">Tratamiento completo integral</p>
+            <p style="margin-top: 20px; color: #546e7a; font-size: 1.1em;">Disponible mediante prescripción médica en canales autorizados</p>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <h2>Beneficios Clínicos Integrales</h2>
+                <p>Un enfoque completo que va más allá del tratamiento farmacológico</p>
+            </div>
+
+            <div class="clinical-section">
+                <div class="clinical-card">
+                    <div class="icon-header">
+                        <span class="icon">❤️</span>
+                        <h4>Bienestar Físico</h4>
+                    </div>
+                    <ul>
+                        <li>Restauración de la salud general</li>
+                        <li>Mejora en la función inmunológica</li>
+                        <li>Recuperación de vitalidad y energía</li>
+                        <li>Tratamiento definitivo, no solo mantenimiento</li>
+                    </ul>
+                </div>
+
+                <div class="clinical-card">
+                    <div class="icon-header">
+                        <span class="icon">🧠</span>
+                        <h4>Bienestar Emocional</h4>
+                    </div>
+                    <ul>
+                        <li>Recuperación de vida sexual plena</li>
+                        <li>Reducción del estigma social</li>
+                        <li>Mejora en calidad de vida integral</li>
+                        <li>Perspectiva positiva hacia el futuro</li>
+                    </ul>
+                </div>
+
+                <div class="clinical-card">
+                    <div class="icon-header">
+                        <span class="icon">🤝</span>
+                        <h4>Apoyo Integral</h4>
+                    </div>
+                    <ul>
+                        <li>Reconocimiento de necesidades psicosociales</li>
+                        <li>Importancia del entorno de apoyo</li>
+                        <li>Enfoque holístico en el tratamiento</li>
+                        <li>Cuidado más allá de lo farmacológico</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="sustainability-banner">
+            <span class="icon">🌍</span>
+            <div class="content">
+                <h3>Compromiso con la Sostenibilidad</h3>
+                <p>Vida Plena utiliza empaque 100% biodegradable en todos sus componentes. Nuestro compromiso con la salud del paciente se extiende al cuidado del medio ambiente, demostrando responsabilidad social y ambiental corporativa.</p>
+            </div>
+        </div>
+
+        <div class="warning-section">
+            <div class="warning-header">
+                <span class="icon">⚠️</span>
+                <h4>Información Clínica Importante</h4>
+            </div>
+            <p style="margin-bottom: 30px; font-size: 1.15em; color: #5d4037;">Los siguientes efectos secundarios han sido documentados en estudios clínicos:</p>
+            
+            <div class="warning-content">
+                <div class="warning-item">
+                    <span class="icon">🍽️</span>
+                    <h5>Pérdida de Apetito</h5>
+                    <p>Efecto secundario físico manejable que puede presentarse durante el tratamiento. Se recomienda seguimiento nutricional y comunicación con su médico tratante para un manejo adecuado.</p>
+                </div>
+
+                <div class="warning-item">
+                    <span class="icon">👥</span>
+                    <h5>Necesidad de Apoyo Social</h5>
+                    <p>El entorno social y el apoyo emocional son componentes fundamentales del tratamiento integral. Se recomienda mantener comunicación con seres queridos, grupos de apoyo y profesionales de la salud mental.</p>
+                </div>
+            </div>
+
+            <p style="margin-top: 30px; padding: 20px; background: white; border-radius: 6px; font-style: italic; color: #37474f;">
+                <strong>Nota Importante:</strong> Vida Plena reconoce que el tratamiento del VIH/SIDA requiere un enfoque integral que considere tanto aspectos físicos como emocionales y sociales. El apoyo profesional continuo es esencial para el éxito del tratamiento.
+            </p>
+        </div>
+
+        <div class="distribution-section">
+            <div class="distribution-header">
+                <span class="icon">🏥</span>
+                <h3>Canales de Distribución Autorizados</h3>
+                <p style="color: #546e7a; font-size: 1.15em; margin-top: 15px;">Vida Plena está disponible exclusivamente a través de canales controlados y regulados para garantizar su seguridad</p>
+            </div>
+
+            <div class="distribution-grid">
+                <div class="distribution-item">
+                    <span class="icon">🏥</span>
+                    <h5>Hospitales</h5>
+                    <p>Instituciones de salud certificadas con personal especializado</p>
+                </div>
+
+                <div class="distribution-item">
+                    <span class="icon">💊</span>
+                    <h5>Farmacias</h5>
+                    <p>Establecimientos farmacéuticos autorizados y regulados</p>
+                </div>
+
+                <div class="distribution-item">
+                    <span class="icon">✅</span>
+                    <h5>Mercados Legales</h5>
+                    <p>Canales de distribución controlados y supervisados oficialmente</p>
+                </div>
+            </div>
+
+            <p style="text-align: center; margin-top: 40px; color: #37474f; font-size: 1.1em; font-weight: 500;">
+                📋 Requiere prescripción médica obligatoria | 👨‍⚕️ Seguimiento profesional necesario
+            </p>
+        </div>
+
+        <div class="cta-section">
+            <span class="icon">🎯</span>
+            <h2>Hacia un Futuro con Vida Plena</h2>
+            <p>Vida Plena representa más que un tratamiento: es el camino científicamente fundamentado hacia una vida sexual plena y un futuro sin las limitaciones que impone el VIH/SIDA.</p>
+            <p style="margin-top: 20px;">Consulte con su médico especialista en infectología sobre la adecuación de Vida Plena para su caso específico.</p>
+        </div>
+    </div>
+
+    <footer>
+        <span class="icon">🧬</span>
+        <p style="font-size: 1.4em; font-weight: 500; margin-bottom: 20px;">VIDA PLENA</p>
+        <p>Evocando un futuro positivo, salud y plenitud</p>
+        
+        <div class="disclaimer">
+            <p><strong>INFORMACIÓN LEGAL Y MÉDICA</strong></p>
+            <p style="margin-top: 15px;">Este es un medicamento de prescripción médica obligatoria. La información presentada tiene fines informativos y no sustituye la consulta médica profesional. Consulte siempre a su médico especialista antes de iniciar cualquier tratamiento.</p>
+            <p style="margin-top: 15px;">Disponible únicamente en hospitales, farmacias y mercados legales autorizados mediante prescripción médica válida.</p>
+            <p> integrantes: Angel Miguel Lucero Tepale, Kimberly yuritzi Lopez Mexicano,Justin Adair Juarez Belazquez,Magdalena Barrera Maria del Rosario y Lopez Villanueva Ingrid Tayde</p>
+        </div>
+
+        <p style="margin-top: 30px; opacity: 0.7; font-size: 0.9em;">© 2025 Colegio de Estudios Cientificos y Tecnologicos del Estado de Morelos 
+    </footer>
+</body>
+</html>
